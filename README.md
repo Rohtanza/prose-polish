@@ -96,7 +96,7 @@ Download `prose-polish.zip` from the [latest release](https://github.com/Rohtanz
 curl -fsSL https://raw.githubusercontent.com/Rohtanza/prose-polish/main/install.sh | bash
 ```
 
-With no arguments the installer puts the skill in the user-level skills folder of every agent it finds (`~/.claude/skills`, `~/.cursor/skills`, `~/.codex/skills`). Name agents to pick, or install into a single project:
+With no arguments the installer puts the skill in the user-level skills folder of every agent it finds (`~/.claude/skills`, `~/.cursor/skills`, `~/.codex/skills`). Name agents to pick (piped: `... | bash -s claude cursor`), or install into a single project:
 
 ```bash
 ./install.sh claude cursor                 # user-level, only these
