@@ -1,6 +1,12 @@
 ---
 name: prose-polish
 description: "Rewrite text to remove AI-generated writing patterns while preserving exactly what it claims. Fixes 31 documented patterns: significance inflation, AI vocabulary, copula avoidance, negative parallelisms, rule of three, synonym cycling, em dash overuse, throat-clearing, signposting, chatbot artifacts, generic conclusions. Also reshapes sentence rhythm, discourse flow, and specificity. Register-aware (scholarly, professional, conversational) with per-section targets. Every rewrite is bounded by integrity invariants (no claim-strength drift, no dropped hedges, no altered numbers or citations, no fabricated experience) and verified by a deterministic checker script. Use whenever text should read better or sound less machine-made, even without the word \"humanize\". Trigger on: humanize, make this sound human, less AI, AI slop, de-AI, too AI-sounding, rewrite naturally, sounds robotic, polish my writing, tighten this draft, edit my paper, clean up my manuscript, did ChatGPT write this."
+license: MIT
+metadata:
+  author: "Muhammad Rehan (@Rohtanza)"
+  author_url: "https://github.com/Rohtanza"
+  version: "1.1.0"
+  repository: "https://github.com/Rohtanza/prose-polish"
 ---
 
 # Prose Polish
@@ -244,3 +250,7 @@ Re-check: `numbers ok · citations ok · hedges ok (one added: 'plausibly') · c
 ## Sources
 
 Pattern catalog derived from [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. The claim-strength ladder, protected-hedging categories, token-conservation approach, and fold-before-split normalization come from academic writing-integrity practice, where the failure mode of round-trip document editing — corruption by subtle modification rather than deletion — is well documented.
+
+---
+
+**Author:** Muhammad Rehan ([@Rohtanza](https://github.com/Rohtanza)) · MIT License · https://github.com/Rohtanza/prose-polish

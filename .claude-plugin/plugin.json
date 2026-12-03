@@ -1,10 +1,20 @@
 {
   "name": "prose-polish",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Rewrite text to remove AI-generated writing patterns while preserving exactly what it claims: no dropped hedges, no claim-strength drift, no altered numbers or citations. Includes a deterministic invariant checker.",
-  "author": { "name": "Rohtanza", "url": "https://github.com/Rohtanza" },
+  "author": {
+    "name": "Muhammad Rehan (@Rohtanza)",
+    "url": "https://github.com/Rohtanza"
+  },
   "homepage": "https://github.com/Rohtanza/prose-polish",
   "repository": "https://github.com/Rohtanza/prose-polish",
   "license": "MIT",
-  "keywords": ["writing", "editing", "humanize", "ai-writing", "academic", "skill"]
+  "keywords": [
+    "writing",
+    "editing",
+    "humanize",
+    "ai-writing",
+    "academic",
+    "skill"
+  ]
 }

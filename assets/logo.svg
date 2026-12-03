@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Prose Polish logo">
+  <title>Prose Polish</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4338CA"/>
+      <stop offset="0.55" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#F43F5E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nib" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E9E4FF"/>
+    </linearGradient>
+    <mask id="slit">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M256 268 L256 430" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="256" cy="258" r="17" fill="#000"/>
+    </mask>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <g filter="url(#shadow)">
+    <g mask="url(#slit)">
+      <rect x="198" y="92" width="116" height="52" rx="14" fill="url(#nib)"/>
+      <path d="M256 436 L174 268 C165 250 166 230 175 214 L204 156 L308 156 L337 214 C346 230 347 250 338 268 Z" fill="url(#nib)"/>
+    </g>
+  </g>
+  <g fill="#fff">
+    <path d="M128 112 Q128 140 100 140 Q128 140 128 168 Q128 140 156 140 Q128 140 128 112 Z"/>
+    <path d="M396 92 Q396 108 380 108 Q396 108 396 124 Q396 108 412 108 Q396 108 396 92 Z" opacity="0.85"/>
+    <path d="M108 300 Q108 312 96 312 Q108 312 108 324 Q108 312 120 312 Q108 312 108 300 Z" opacity="0.6"/>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="372" cy="382" r="64" fill="#10B981" stroke="#fff" stroke-width="12"/>
+    <path d="M343 383 L364 404 L403 361" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

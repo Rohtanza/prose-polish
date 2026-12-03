@@ -1,14 +1,23 @@
 {
   "name": "prose-polish",
-  "owner": { "name": "Rohtanza", "url": "https://github.com/Rohtanza" },
-  "metadata": { "description": "Prose Polish: integrity-preserving AI-pattern removal for writing." },
+  "owner": {
+    "name": "Muhammad Rehan (@Rohtanza)",
+    "url": "https://github.com/Rohtanza"
+  },
+  "metadata": {
+    "description": "Prose Polish: integrity-preserving AI-pattern removal for writing."
+  },
   "plugins": [
     {
       "name": "prose-polish",
       "source": "./",
       "description": "Rewrite text to remove AI-generated writing patterns while preserving exactly what it claims: no dropped hedges, no claim-strength drift, no altered numbers or citations. Includes a deterministic invariant checker.",
-      "version": "1.0.0",
-      "category": "writing"
+      "version": "1.1.0",
+      "category": "writing",
+      "author": {
+        "name": "Muhammad Rehan (@Rohtanza)",
+        "url": "https://github.com/Rohtanza"
+      }
     }
   ]
 }
