@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="820" viewBox="0 0 1000 820" role="img" aria-label="Demo: AI patterns are removed; the checker confirms every number, citation and hedge is unchanged.">
+  <title>Prose Polish demo</title>
+  <style>
+    .p { font: 400 22px -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Inter,Arial,sans-serif; letter-spacing: -0.2px; fill: #F5F5F7; }
+    .m { font: 400 18px ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; }
+    .lab { font: 600 13px -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Inter,Arial,sans-serif; letter-spacing: 1.6px; fill: #A1A1A6; }
+    .k { font-weight: 600; }
+    .x { animation: x 14s infinite; }
+    @keyframes x { 0% { opacity: 1; } 20% { opacity: 1; } 28% { opacity: 0.28; } 94% { opacity: 0.28; } 100% { opacity: 1; } }
+    .after { animation: after 14s infinite; }
+    @keyframes after { 0% { opacity: 0; } 34% { opacity: 0; } 42% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    .ver { animation: ver 14s infinite; }
+    @keyframes ver { 0% { opacity: 0; } 77% { opacity: 0; } 81% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+        .c0 { animation: c0 14s infinite; } @keyframes c0 { 0% { opacity: 0; } 62% { opacity: 0; } 64% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    .c1 { animation: c1 14s infinite; } @keyframes c1 { 0% { opacity: 0; } 65% { opacity: 0; } 67% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    .c2 { animation: c2 14s infinite; } @keyframes c2 { 0% { opacity: 0; } 68% { opacity: 0; } 70% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    .c3 { animation: c3 14s infinite; } @keyframes c3 { 0% { opacity: 0; } 71% { opacity: 0; } 73% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    .c4 { animation: c4 14s infinite; } @keyframes c4 { 0% { opacity: 0; } 74% { opacity: 0; } 76% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .x { opacity: .28; } }
+  </style>
+  <rect width="1000" height="820" rx="24" fill="#1C1C1E"/>
+
+  <text x="72" y="84" class="lab">ORIGINAL</text>
+  <text x="928" y="84" text-anchor="end" class="lab" style="letter-spacing:.3px;font-weight:400" xml:space="preserve"><tspan font-weight="700" fill="#F5F5F7">Bold</tspan> kept claim      <tspan fill="#636366">Faded</tspan> removed pattern</text>
+  <text x="72" y="132" class="p" xml:space="preserve">This <tspan class="x">groundbreaking</tspan> study serves as a <tspan class="x">compelling testament</tspan> to the</text>
+  <text x="72" y="170" class="p" xml:space="preserve"><tspan class="x">transformative potential</tspan> of adaptive scheduling. The results <tspan class="k">suggest</tspan></text>
+  <text x="72" y="208" class="p" xml:space="preserve">adaptive scheduling <tspan class="k">may be associated with</tspan> reduced latency <tspan class="k">in our sample</tspan></text>
+  <text x="72" y="246" class="p" xml:space="preserve">of <tspan class="k">42</tspan> deployments, a <tspan class="k">17.3%</tspan> improvement <tspan class="k">(Okonkwo et al., 2019)</tspan>.</text>
+
+  <line x1="72" y1="300" x2="928" y2="300" stroke="#38383A"/>
+
+  <g class="after">
+    <text x="72" y="352" class="lab">REVISED</text>
+    <text x="72" y="400" class="p" xml:space="preserve">The results <tspan class="k">suggest</tspan> adaptive scheduling <tspan class="k">may be associated with</tspan> reduced</text>
+  <text x="72" y="438" class="p" xml:space="preserve">latency <tspan class="k">in our sample</tspan> of <tspan class="k">42</tspan> deployments: a <tspan class="k">17.3%</tspan> improvement</text>
+  <text x="72" y="476" class="p" xml:space="preserve"><tspan class="k">(Okonkwo et al., 2019)</tspan>.</text>
+  </g>
+
+  <line x1="72" y1="520" x2="928" y2="520" stroke="#38383A"/>
+  <text x="72" y="560" class="m" fill="#636366" style="font-size:15px">$ check_invariants.py original.md revised.md</text>
+  <g class="c0"><text x="72" y="596" class="m" fill="#A1A1A6">numbers</text><text x="300" y="596" class="m" fill="#F5F5F7" font-weight="600">ok</text></g><g class="c1"><text x="72" y="630" class="m" fill="#A1A1A6">citations</text><text x="300" y="630" class="m" fill="#F5F5F7" font-weight="600">ok</text></g><g class="c2"><text x="72" y="664" class="m" fill="#A1A1A6">hedges</text><text x="300" y="664" class="m" fill="#F5F5F7" font-weight="600">ok</text></g><g class="c3"><text x="72" y="698" class="m" fill="#A1A1A6">claim rungs</text><text x="300" y="698" class="m" fill="#F5F5F7" font-weight="600">ok</text></g><g class="c4"><text x="72" y="732" class="m" fill="#A1A1A6">glyphs</text><text x="300" y="732" class="m" fill="#F5F5F7" font-weight="600">ok</text></g>
+  <g class="ver">
+    <text x="928" y="660" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Inter,Arial,sans-serif" font-size="64" font-weight="600" letter-spacing="-2" fill="#F5F5F7">Clean.</text>
+    <text x="928" y="700" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Inter,Arial,sans-serif" font-size="18" fill="#A1A1A6">Every number, citation and hedge kept.</text>
+  </g>
+  <text x="72" y="776" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Inter,Arial,sans-serif" font-size="14" fill="#636366">Actual checker output for this text.</text>
+</svg>

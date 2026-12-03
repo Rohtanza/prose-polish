@@ -1,325 +1,160 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Prose Polish: remove the AI, keep every claim" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="Prose Polish. Remove the AI. Keep every claim." width="100%">
+</picture>
 
-<br>
+[Install](#install) &nbsp;·&nbsp; [Usage](#usage) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Checker](#the-checker) &nbsp;·&nbsp; [Releases](https://github.com/Rohtanza/prose-polish/releases)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Rohtanza/prose-polish/ci.yml?branch=main&style=for-the-badge&label=checks&logo=githubactions&logoColor=white&color=10B981)](https://github.com/Rohtanza/prose-polish/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Rohtanza/prose-polish?style=for-the-badge&color=7C3AED&logo=github)](https://github.com/Rohtanza/prose-polish/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-4338CA?style=for-the-badge)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/Rohtanza/prose-polish?style=for-the-badge&color=F43F5E&logo=github)](https://github.com/Rohtanza/prose-polish/stargazers)
-
-[![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square&logo=anthropic&logoColor=white)](#-claude-code)
-[![Claude.ai](https://img.shields.io/badge/Claude.ai-skill-D97757?style=flat-square&logo=claude&logoColor=white)](#-claudeai--claude-desktop)
-[![Cursor](https://img.shields.io/badge/Cursor-skill_+_rule-000000?style=flat-square&logo=cursor&logoColor=white)](#-every-other-agent)
-[![Codex](https://img.shields.io/badge/Codex-skill-412991?style=flat-square&logo=openai&logoColor=white)](#-every-other-agent)
-[![Gemini CLI](https://img.shields.io/badge/Gemini_CLI-extension-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](#-every-other-agent)
-[![Copilot](https://img.shields.io/badge/Copilot-instructions-24292F?style=flat-square&logo=githubcopilot&logoColor=white)](#-every-other-agent)
-[![Windsurf](https://img.shields.io/badge/Windsurf-rule-0B9A8D?style=flat-square&logo=windsurf&logoColor=white)](#-every-other-agent)
-[![Python](https://img.shields.io/badge/checker-stdlib_only-3776AB?style=flat-square&logo=python&logoColor=white)](skills/prose-polish/scripts/check_invariants.py)
-
-### An agent skill that makes AI-drafted writing read like a person wrote it,<br>and **proves** it didn't change what the text claims.
-
-[**Install**](#-install) · [**See it work**](#-see-it-work) · [**Why it exists**](#-why-it-exists) · [**How it works**](#%EF%B8%8F-how-it-works) · [**The checker**](#-the-checker)
-
-</div>
-
-<img src="assets/divider.svg" width="100%" height="6" alt="">
-
-## 🎬 See it work
-
-<div align="center">
-<img src="assets/demo.svg" alt="Animated demo: AI patterns are highlighted and removed, protected claims stay, and the checker reports clean" width="92%">
 </div>
 
 <br>
 
-Most "humanizers" make text sound better by quietly making it **say something else**. Here's the same paragraph run through a typical humanizer and through Prose Polish, checked by the same script:
+Prose Polish is an agent skill that edits AI-drafted writing so it reads like a person wrote it, without changing what the text claims. Every rewrite keeps its numbers, citations, hedges and claim strength, and a deterministic checker verifies that before the text is handed back.
 
-<table>
-<tr>
-<th width="50%">😬 Typical humanizer</th>
-<th width="50%">✨ Prose Polish</th>
-</tr>
-<tr>
-<td>
+<br>
 
-> Adaptive scheduling cuts latency across 42 deployments: a 17% improvement (Okonkwo et al., 2019).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg">
+  <img src="assets/demo-light.svg" alt="Demo: AI patterns are removed; the checker confirms every number, citation and hedge is unchanged." width="100%">
+</picture>
 
-```diff
-  numbers      DIFFERENCES
-- dropped   '17.3%'
-+ added     '17%'
-  hedges       DIFFERENCES
-- dropped   'in our sample'
-- dropped   'may'
-  claim rungs  DIFFERENCES
-- dropped   '2-associated'
-```
-**Reads better. Says something the study never found.**
+## Why
 
-</td>
-<td>
+Most humanizers improve the prose by quietly changing the claim. The same paragraph, checked by the same script:
 
-> The results suggest adaptive scheduling may be associated with reduced latency in our sample of 42 deployments: a 17.3% improvement (Okonkwo et al., 2019).
+| | Typical humanizer | Prose Polish |
+|---|---|---|
+| Output | Adaptive scheduling cuts latency across 42 deployments: a 17% improvement. | The results suggest adaptive scheduling may be associated with reduced latency in our sample of 42 deployments: a 17.3% improvement. |
+| Numbers | `17.3%` became `17%` | unchanged |
+| Hedges | `may`, `in our sample` dropped | unchanged |
+| Claim strength | "associated with" became "cuts" | unchanged |
 
-```diff
-+ numbers      ok
-+ citations    ok
-+ hedges       ok
-+ claim rungs  ok
-+ glyphs       ok
-+ CLEAN
-```
-**The fluff is gone. Every claim survives.**
+## Capabilities
 
-</td>
-</tr>
-</table>
+| | |
+|---|---|
+| **31 patterns** | Significance inflation, AI vocabulary, rule of three, negative parallelisms, em-dash overuse, throat-clearing, chatbot artifacts, generic conclusions. Each with a before and after. |
+| **7 integrity invariants** | No dropped hedges, no claim-strength drift, no altered numbers, no moved citations, no invented experience, no hidden characters. |
+| **3 registers** | Scholarly, professional and conversational profiles control which techniques apply, with targets per section. |
+| **Voice calibration** | Matches rhythm, hedging and phrasing from two or three samples of your own writing. |
+| **Deterministic checker** | A standard-library Python script that diffs the original and the rewrite. |
 
-<img src="assets/divider.svg" width="100%" height="6" alt="">
+## Install
 
-## ✨ Features
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-### 🔍 31 patterns
-Significance inflation, AI vocabulary, rule of three, negative parallelisms, em-dash overuse, throat-clearing, chatbot artifacts, generic conclusions, with before/after examples for each.
-
-</td>
-<td width="33%" valign="top">
-
-### 🛡️ 7 integrity invariants
-No dropped hedges, no claim-strength drift, no altered numbers, no orphaned citations, no fabricated experience, no glyph tricks.
-
-</td>
-<td width="33%" valign="top">
-
-### 🧪 A real checker
-A deterministic Python script diffs numbers, citations, hedges, claim rungs and glyphs between versions. Standard library only.
-
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-
-### 🎚️ 3 registers
-Scholarly, professional and conversational profiles decide which techniques are allowed, with targets per section: a Discussion gets variety, a Methods section stays uniform.
-
-</td>
-<td width="33%" valign="top">
-
-### 🎙️ Voice calibration
-Give it 2 or 3 samples of your own writing and it matches your rhythm, hedging habits, connectives and quirks. It warns you if the samples look AI-drafted.
-
-</td>
-<td width="33%" valign="top">
-
-### 🔌 Works everywhere
-Claude Code, Claude.ai, Cursor, Codex, Gemini CLI, Copilot, Windsurf, and any agent that reads `SKILL.md` or `AGENTS.md`.
-
-</td>
-</tr>
-</table>
-
-<img src="assets/divider.svg" width="100%" height="6" alt="">
-
-## 📦 Install
-
-### 🟠 Claude Code
+**Claude Code**
 
 ```
 /plugin marketplace add Rohtanza/prose-polish
 /plugin install prose-polish@prose-polish
 ```
 
-### 🟠 Claude.ai / Claude Desktop
+**Claude.ai and Claude Desktop**
 
-Download **`prose-polish.zip`** from the [latest release](https://github.com/Rohtanza/prose-polish/releases/latest) and upload it under **Settings → Capabilities → Skills**.
+Download `prose-polish.zip` from the [latest release](https://github.com/Rohtanza/prose-polish/releases/latest) and upload it in Settings → Capabilities → Skills.
 
-### 🌈 Every other agent
-
-One command installs it into every agent found on your machine (`~/.claude`, `~/.cursor`, `~/.codex`):
+**Cursor, Codex and other agents**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Rohtanza/prose-polish/main/install.sh | bash
 ```
 
-<details>
-<summary><b>Pick agents, or install into one project</b></summary>
-
-<br>
+This installs into every supported agent found on the machine. To choose agents or install into a single project:
 
 ```bash
-git clone https://github.com/Rohtanza/prose-polish && cd prose-polish
-./install.sh claude cursor                 # user-level, only these
-./install.sh --project ~/my-paper cursor   # project-level
-./install.sh --project ~/my-paper all      # every supported agent
+./install.sh claude cursor
+./install.sh --project ~/my-paper all
 ```
 
-Piped from curl, pass agent names with `bash -s`: `curl ... | bash -s claude cursor`.
-
-The [`skills` CLI](https://github.com/vercel-labs/skills) works too: `npx skills add Rohtanza/prose-polish`.
-
-</details>
+With the [skills CLI](https://github.com/vercel-labs/skills): `npx skills add Rohtanza/prose-polish`.
 
 <details>
-<summary><b>Where each agent gets it</b></summary>
-
+<summary>Supported agents</summary>
 <br>
 
-| Agent | How it loads | Location |
+| Agent | Mechanism | Location |
 |---|---|---|
-| **Claude Code** | native skill / plugin | `~/.claude/skills/` or `.claude/skills/` |
-| **Claude.ai / Desktop** | uploaded zip | Settings → Skills |
-| **Cursor** | native skill + project rule | `~/.cursor/skills/`, `.cursor/rules/prose-polish.mdc` |
-| **OpenAI Codex** | native skill | `~/.codex/skills/` |
-| **Gemini CLI** | extension | `gemini extensions install https://github.com/Rohtanza/prose-polish` |
-| **GitHub Copilot** | instructions file | `.github/instructions/prose-polish.instructions.md` |
-| **Windsurf** | rule | `.windsurf/rules/prose-polish.md` |
-| **Aider, OpenCode, Zed, Amp…** | `AGENTS.md` | `AGENTS.md` snippet |
-
-Rule-based agents get a short rule pointing at a shared copy in `.agents/skills/prose-polish/`, so they still see the full instructions, references and checker.
+| Claude Code | Skill or plugin | `~/.claude/skills/` |
+| Claude.ai, Claude Desktop | Uploaded skill | Settings → Skills |
+| Cursor | Skill and project rule | `~/.cursor/skills/`, `.cursor/rules/` |
+| OpenAI Codex | Skill | `~/.codex/skills/` |
+| Gemini CLI | Extension | `gemini extensions install https://github.com/Rohtanza/prose-polish` |
+| GitHub Copilot | Instructions file | `.github/instructions/` |
+| Windsurf | Rule | `.windsurf/rules/` |
+| Aider, OpenCode, Zed, Amp | `AGENTS.md` | Project root |
 
 </details>
 
-## 💬 Use
+## Usage
 
-Just ask. The skill triggers on things like *humanize*, *less AI*, *polish my writing*, *edit my paper*, *sounds robotic*.
+Ask in plain language. The skill activates on requests such as *humanize*, *make this less AI*, *polish my writing* or *edit my paper*.
 
 ```text
-Polish this draft: [text]
-Humanize this. It's for a journal, so keep every hedge intact.
-Edit this for style. Here are two things I've written before, match my voice: [samples]
+Polish this draft: …
+Humanize this for a journal. Keep every hedge.
+Edit for style and match my voice from these two samples: …
 ```
 
-<img src="assets/divider.svg" width="100%" height="6" alt="">
+## How it works
 
-## 🤔 Why it exists
+1. **Classify** the genre, audience and register.
+2. **Inventory** what must survive: numbers, citations, hedges, claim verbs, defined terms.
+3. **Calibrate** to the author's voice when samples are provided.
+4. **Scan** against the 31 patterns, respecting discipline-specific exceptions.
+5. **Rewrite** vocabulary, rhythm, transitions and voice within the register's limits.
+6. **Verify** through two gates: an adversarial self-review and the invariant checker.
+7. **Deliver** the revised text with a short record of what changed.
 
-Prose Polish came from merging two skills that disagreed with each other: a **humanizer** (28 patterns from Wikipedia's *Signs of AI writing*, plus detection theory around perplexity, burstiness, discourse scaffolding and cognitive markers) and an **academic research toolkit** whose own writing-quality reference says flatly: *"This is NOT a humanizer."*
+Documents longer than about 500 words are rewritten section by section, so the style doesn't drift back toward the model's defaults.
 
-The humanizer's advice works, and applied to anything with a claim in it, it does damage. "Express uncertainty", "have opinions", "let some mess in": run that over a research paper and you get prose that reads better and says something different. Hedges vanish. `Associated with` becomes `drives`. A citation slides one sentence during a restructure and now supports a claim its source never made. None of it looks like damage.
-
-The academic toolkit had the antidote (a claim-strength ladder, protected hedging categories, a token-conservation checker) but declined to do any rewriting.
-
-> [!IMPORTANT]
-> **Prose Polish = the humanizer's diagnostic depth, bounded by the academic side's integrity invariants, with the guarantee made mechanical instead of aspirational.**
-
-| | Humanizer | Academic toolkit | **Prose Polish** |
-|---|:---:|:---:|:---:|
-| Pattern catalog | 28 | flagged terms | **31 + discipline exceptions** |
-| Registers | blog only | scholarly only | **3 profiles + per-section targets** |
-| Claim preservation | ❌ | advisory ladder | ✅ **E1–E7, checked** |
-| Verification | LLM self-audit | token script | ✅ **both gates, required** |
-| Fabricated anecdotes | ⚠️ encouraged | n/a | 🚫 **prohibited** |
-| Glyph tricks | n/a | detected | 🚫 **prohibited** |
-
-<details>
-<summary><b>Three things neither parent had</b></summary>
-
-<br>
-
-**Register profiles.** The humanizer's techniques assume a blog. Contractions, fragments, opening with *But*: fine in an essay, disqualifying in a methods section. Profiles gate which techniques are available, with per-section targets.
-
-**The discipline exception.** `Robust` is a flagged AI word and also a term in statistics. `Paradigm shift` is Kuhn's. `Significant` in a results section means *p* below threshold and cannot be softened. A false positive here does more damage than the pattern.
-
-**Mechanical verification.** The checker diffs numbers, citations, hedges, claim-strength rungs and glyphs between original and rewrite.
-
-</details>
-
-## ⚙️ How it works
-
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#7C3AED','primaryTextColor':'#ffffff','primaryBorderColor':'#4338CA','lineColor':'#A78BFA','fontFamily':'ui-sans-serif, system-ui'}}}%%
-flowchart LR
-    A[📖 Read &<br>classify register] --> B[🛡️ Inventory<br>invariants]
-    B --> C[🎙️ Calibrate<br>voice]
-    C --> D[🔍 Scan<br>31 patterns]
-    D --> E[✍️ Rewrite]
-    E --> F{Two gates}
-    F -->|Gate 1| G[🕵️ Adversarial<br>self-audit]
-    F -->|Gate 2| H[🧪 Invariant<br>checker]
-    G --> I[✅ Revise &<br>deliver]
-    H --> I
-    classDef gate fill:#F43F5E,stroke:#BE123C,color:#fff
-    classDef done fill:#10B981,stroke:#047857,color:#fff
-    class F gate
-    class I done
-```
-
-Rewrites address four dimensions: **vocabulary** (replace downward, not sideways), **rhythm** (vary sentence and paragraph length within the register's limits), **discourse** (connect ideas through content, not `Moreover`), and **voice** (recover the author's stance, never invent one). Documents over ~500 words are rewritten section by section so the text doesn't drift back toward the model's defaults.
-
-## 🧪 The checker
+## The checker
 
 ```bash
 python3 skills/prose-polish/scripts/check_invariants.py original.md revised.md
-python3 skills/prose-polish/scripts/check_invariants.py original.md revised.md --strict   # exit 1 on findings
+python3 skills/prose-polish/scripts/check_invariants.py original.md revised.md --strict
 python3 skills/prose-polish/scripts/check_invariants.py original.md revised.md --json
 ```
 
-| Checks | What it catches |
+| Check | Detects |
 |---|---|
-| 🔢 **numbers** | `17.3%` → `17%`, a dropped sample size |
-| 📚 **citations** | `Smith (2020)` → `Smith (2021)`, a citation that moved or vanished |
-| 🌫️ **hedges** | `may`, `in our sample`, `preliminary` quietly removed |
-| 🪜 **claim rungs** | `associated with` → `causes` (rung 2 → rung 6) |
-| 👻 **glyphs** | zero-width characters, Cyrillic homoglyphs |
+| Numbers | `17.3%` rounded to `17%`, a missing sample size |
+| Citations | A changed year, a citation that moved or disappeared |
+| Hedges | `may`, `in our sample`, `preliminary` removed |
+| Claim strength | `associated with` raised to `causes` |
+| Glyphs | Zero-width characters, Cyrillic look-alikes |
 
-- **Fold before split.** NFKC normalization and dash folding happen before tokenizing, so a fullwidth `４２` can't hide a changed value or raise a false alarm.
-- **Advisory, not a gate.** A difference isn't automatically a defect; the author may have asked for it. The checker surfaces changes, the human judges. What it prevents is the *silent* version.
+Text is Unicode-normalized before comparison, so a full-width digit can neither hide a change nor cause a false alarm. `--strict` exits with status 1 on any difference, for use in CI.
 
-> [!WARNING]
-> **Necessary, not sufficient.** Token conservation can't see negation, comparison direction, quantifier scope or paraphrase drift. Those need a reading pass. A clean run is never a fidelity guarantee.
+The checker reports; the author decides. It can't detect negation, comparison direction or paraphrase drift, so a clean result never replaces reading the text.
 
-## 🚫 What it won't do
+## Principles
 
-> [!CAUTION]
-> **Fabricate authorship.** No invented anecdotes, opinions or experiences. "That number surprised me" is the most effective humanizing trick there is, and it's a false statement about a real person published under their name.
->
-> **Glyph tricks.** Zero-width characters and homoglyph swaps do nothing for a reader, break search and screen readers, and count as misconduct in exactly the places people reach for them.
+Prose Polish does not invent anecdotes, opinions or experiences, and does not insert hidden characters to fool detectors. If your own writing is being falsely flagged as AI-generated, it helps, and keeping draft history is the evidence that resolves a dispute. It does not change who wrote a piece.
 
-If your own writing is getting false-flagged by a detector (common for non-native English writers and formulaic technical prose), this skill helps, and keeping draft history is the evidence that settles a dispute. If the goal is submitting machine-written work where that's prohibited, editing the prose doesn't change the authorship question.
-
-<img src="assets/divider.svg" width="100%" height="6" alt="">
-
-## 🗂️ Repository layout
+## Repository
 
 ```
-prose-polish/
-├── skills/prose-polish/               # the skill (portable, agent-neutral)
-│   ├── SKILL.md                       # process, techniques, two gates, worked example
-│   ├── references/
-│   │   ├── integrity_invariants.md    # E1–E7: read first, every time
-│   │   ├── register_profiles.md       # 3 registers, per-section targets
-│   │   ├── patterns.md                # all 31 patterns, before/after
-│   │   └── voice_calibration.md       # 6-dimension voice profile
-│   └── scripts/check_invariants.py    # deterministic verification
-├── .claude-plugin/                    # Claude Code plugin + marketplace
-├── gemini-extension.json, GEMINI.md   # Gemini CLI extension
-├── integrations/                      # Cursor, Windsurf, Copilot, AGENTS.md rules
-├── install.sh                         # multi-agent installer
-├── assets/                            # logo + animated SVGs (tools/make_assets.py)
-├── tools/package.sh                   # builds the Claude.ai upload zip
-└── tests/                             # checker smoke tests, run in CI
+skills/prose-polish/     The skill: SKILL.md, references, checker
+.claude-plugin/          Claude Code plugin and marketplace
+integrations/            Cursor, Windsurf, Copilot and AGENTS.md rules
+gemini-extension.json    Gemini CLI extension
+install.sh               Installer for all agents
+tools/                   Release packaging and README assets
+tests/                   Checker tests, run in CI
 ```
 
-## 📚 Sources
+## Credits
 
-Pattern catalog derived from [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (WikiProject AI Cleanup). Claim-strength ladder, protected-hedging categories, token conservation and fold-before-split normalization come from academic writing-integrity practice.
+Pattern catalog derived from [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Claim-strength ladder, protected hedging and token conservation come from academic writing-integrity practice.
 
-<img src="assets/divider.svg" width="100%" height="6" alt="">
+<br>
 
 <div align="center">
-
-<img src="assets/logo.svg" width="96" alt="Prose Polish logo">
-
-### Made by **Muhammad Rehan** · [@Rohtanza](https://github.com/Rohtanza)
-
-If Prose Polish saved a paper from saying something it didn't mean, a ⭐ helps others find it.
-
-<sub>MIT License · <a href="LICENSE">LICENSE</a></sub>
-
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <img src="assets/logo-light.svg" width="56" alt="Prose Polish">
+</picture>
+<br><br>
+<sub>Created by <a href="https://github.com/Rohtanza">Muhammad Rehan</a>. Released under the <a href="LICENSE">MIT License</a>.</sub>
 </div>
